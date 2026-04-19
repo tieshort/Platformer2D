@@ -2,13 +2,13 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
+  serializedVersion: 3
   tags: []
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Ground
   - Water
   - UI
   - 
@@ -41,3 +41,26 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Background
+    uniqueID: 923595303
+    locked: 0
+  - name: Ground
+    uniqueID: 3478988431
+    locked: 0
+  - name: Env
+    uniqueID: 2477251605
+    locked: 0
+  - name: Character
+    uniqueID: 3441246485
+    locked: 0
+  - name: VFX
+    uniqueID: 3641939045
+    locked: 0
+  - name: ForeEnv
+    uniqueID: 3415933991
+    locked: 0
+  - name: UI
+    uniqueID: 1713133149
+    locked: 0
+  m_RenderingLayers:
+  - Default
