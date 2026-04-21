@@ -16,8 +16,7 @@ public class CharacterAnimation : MonoBehaviour
     private void Start()
     {
         movement.OnDoubleJumpEvent.AddListener(SetDoubleJumpParam);
-        //movement.OnJumpEvent.AddListener(SetIsGroundedParam);
-        //movement.OnLandEvent.AddListener(SetIsGroundedParam);
+        movement.OnJumpEvent.AddListener(SetJumpParam);
     }
 
     private void Update()
