@@ -653,9 +653,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6077734f3a27080448c47cb67af754c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterAnimation
-  _speedParamName: Speed
-  _verticalSpeedParamName: VerticalSpeed
-  _doubleJumpParamName: DoubleJump
+  _speed: Speed
+  _verticalSpeed: VerticalSpeed
+  _jump: Jump
+  _doubleJump: DoubleJump
+  _isGrounded: IsGrounded
+  _hit: Hit
   animator: {fileID: 63449458}
   movement: {fileID: 1405819957}
 --- !u!1 &1811020752
