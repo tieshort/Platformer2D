@@ -19,6 +19,7 @@ public class Movement : MonoBehaviour
     public Vector2 Velocity { get; private set; }
 
     private bool _doubleJumpAvailable;
+    private bool _isFacingRight = true;
 
     private void Awake()
     {
@@ -45,7 +46,12 @@ public class Movement : MonoBehaviour
 
     public void Move(float direction)
     {
-        _rb.linearVelocityX = direction * _moveSpeed; 
+        _rb.linearVelocityX = direction * _moveSpeed;
+
+        if ((direction < 0 && _isFacingRight) || (direction > 0 && !_isFacingRight))
+        {
+            FlipCharacter();
+        }
     }
 
     public void Jump()
@@ -63,6 +69,13 @@ public class Movement : MonoBehaviour
         else return;
 
         _rb.linearVelocityY = _jumpForce;
+    }
+
+    private void FlipCharacter()
+    {
+        var scale = transform.localScale;
+        transform.localScale = new Vector3(-scale.x, scale.y, scale.z);
+        _isFacingRight = !_isFacingRight;
     }
 
     private void OnDrawGizmosSelected()
