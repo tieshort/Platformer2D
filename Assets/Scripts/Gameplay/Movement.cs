@@ -9,14 +9,20 @@ public class Movement : MonoBehaviour
 
     [SerializeField] private float _moveSpeed = 10f;
     [SerializeField] private float _jumpForce = 10f;
+
     [SerializeField] private Transform _groundCheck;
-    [SerializeField] private float _groundCheckRadius = 0.2f;
+    [SerializeField] private float _groundCheckRadius = .2f;
     [SerializeField] private LayerMask _groundLayer;
+
+    [SerializeField] private Transform _wallCheck;
+    [SerializeField] private float _wallCheckRadius = .5f;
+    [SerializeField] private LayerMask _wallLayer;
 
     private Rigidbody2D _rb;
 
     public bool IsGrounded {  get; private set; }
     public Vector2 Velocity { get; private set; }
+    public bool IsOnWall { get; private set; }
 
     private bool _doubleJumpAvailable;
     private bool _isFacingRight = true;
@@ -42,6 +48,11 @@ public class Movement : MonoBehaviour
             _doubleJumpAvailable = false;
             OnLandEvent.Invoke();
         }
+
+        IsOnWall = !IsGrounded && Physics2D.OverlapCircle(
+            _wallCheck.position,
+            _wallCheckRadius,
+            _wallLayer) != null;
     }
 
     public void Move(float direction)
@@ -81,6 +92,8 @@ public class Movement : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(_groundCheck.position, _groundCheckRadius);
+        if (_groundCheck != null) Gizmos.DrawWireSphere(_groundCheck.position, _groundCheckRadius);
+        Gizmos.color = Color.cyan;
+        if (_wallCheck != null) Gizmos.DrawWireSphere(_wallCheck.position, _wallCheckRadius);
     }
 }
