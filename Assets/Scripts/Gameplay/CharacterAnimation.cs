@@ -3,13 +3,16 @@ using UnityEngine.InputSystem;
 
 public class CharacterAnimation : MonoBehaviour
 {
+    [Header("Animator params")]
     [SerializeField] private string _speed = "Speed";
     [SerializeField] private string _verticalSpeed = "VerticalSpeed";
     [SerializeField] private string _jump = "Jump";
     [SerializeField] private string _doubleJump = "DoubleJump";
     [SerializeField] private string _isGrounded = "IsGrounded";
     [SerializeField] private string _hit = "Hit";
+    [SerializeField] private string _isOnWall = "IsOnWall";
 
+    [Space(30)]
     [SerializeField] private Animator animator;
     [SerializeField] private Movement movement;
 
@@ -24,6 +27,7 @@ public class CharacterAnimation : MonoBehaviour
         SetSpeedParam();
         SetVerticalSpeedParam();
         SetIsGroundedParam();
+        SetIsOnWallParam();
         // Тестирование получения удара
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
@@ -54,5 +58,10 @@ public class CharacterAnimation : MonoBehaviour
     public void SetIsGroundedParam()
     {
         animator.SetBool(_isGrounded, movement.IsGrounded);
+    }
+
+    public void SetIsOnWallParam()
+    {
+        animator.SetBool(_isOnWall, movement.IsOnWall);
     }
 }
