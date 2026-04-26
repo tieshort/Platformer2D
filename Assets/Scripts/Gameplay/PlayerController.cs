@@ -29,7 +29,7 @@ public class PlayerController : MonoBehaviour
     {
         ReadInput();
 
-        movement.Move(move.x);
+        if (move.x != 0) movement.Move(move.x);
 
         if (jump)
         {

@@ -509,7 +509,7 @@ AnimatorStateMachine:
     m_Position: {x: 1020, y: -130, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -4339741226917846328}
-    m_Position: {x: 1040, y: 320, z: 0}
+    m_Position: {x: 930, y: 340, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions:
   - {fileID: 8509697455814261279}
@@ -538,6 +538,9 @@ AnimatorStateTransition:
     m_EventTreshold: -0.2
   - m_ConditionMode: 2
     m_ConditionEvent: IsGrounded
+    m_EventTreshold: 0
+  - m_ConditionMode: 2
+    m_ConditionEvent: IsOnWall
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 2748061951506910692}

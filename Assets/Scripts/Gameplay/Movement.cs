@@ -9,6 +9,7 @@ public class Movement : MonoBehaviour
 
     [SerializeField] private float _moveSpeed = 10f;
     [SerializeField] private float _jumpForce = 10f;
+    [SerializeField] private float _wallSlideSpeed = 5f;
 
     [SerializeField] private Transform _groundCheck;
     [SerializeField] private float _groundCheckRadius = .2f;
@@ -53,10 +54,16 @@ public class Movement : MonoBehaviour
             _wallCheck.position,
             _wallCheckRadius,
             _wallLayer) != null;
+
+        if (IsOnWall && _rb.linearVelocityY < 0)
+        {
+            WallSlide();
+        }
     }
 
     public void Move(float direction)
     {
+        // Здесь перезаписывается скорость прыжка от стены
         _rb.linearVelocityX = direction * _moveSpeed;
 
         if ((direction < 0 && _isFacingRight) || (direction > 0 && !_isFacingRight))
@@ -65,12 +72,22 @@ public class Movement : MonoBehaviour
         }
     }
 
+    public void WallSlide()
+    {
+        _rb.linearVelocityY = -_wallSlideSpeed;
+    }
+
     public void Jump()
     {
         if (IsGrounded)
         {
             _doubleJumpAvailable = true;
             OnJumpEvent.Invoke();
+        }
+        else if (IsOnWall)
+        {
+            WallJump();
+            return;
         }
         else if (_doubleJumpAvailable)
         {
@@ -82,6 +99,13 @@ public class Movement : MonoBehaviour
         _rb.linearVelocityY = _jumpForce;
     }
 
+    public void WallJump()
+    {
+        float direction = transform.localScale.x;
+        _rb.linearVelocity = new Vector2(-direction * _jumpForce, _jumpForce);
+        OnDoubleJumpEvent.Invoke();
+    }
+
     private void FlipCharacter()
     {
         var scale = transform.localScale;
@@ -89,7 +113,7 @@ public class Movement : MonoBehaviour
         _isFacingRight = !_isFacingRight;
     }
 
-    private void OnDrawGizmosSelected()
+    private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
         if (_groundCheck != null) Gizmos.DrawWireSphere(_groundCheck.position, _groundCheckRadius);
